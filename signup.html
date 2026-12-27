@@ -51,7 +51,7 @@
       <span style="display:block;font-size:0.82rem;color:var(--gray-5);margin-top:5px">
         손으로 <strong>1955-03-21</strong>처럼 적으셔도 되고, 아래 연·월·일을 굴려 고르셔도 됩니다.<br>
         총회 정년이 <strong>만 71세</strong>이므로, 정회원 자격 확인을 위해 생년월일이 필요합니다.
-        적지 않으시면 정회원 등급이 부여되지 않고 승인대기 상태가 됩니다.
+        가입하시면 승인대기로 시작하고, 서기·간사가 확인한 뒤 등급이 부여됩니다.
       </span>
     </div>
     <div class="field">
@@ -311,8 +311,8 @@ document.addEventListener('DOMContentLoaded', function () {
           msg.textContent = '가입이 완료되었습니다. 수양회 화면으로 이동합니다. ' +
             '참가자 명단과 이름·교회가 맞으면 수양회 안내가 열리고 일반회원이 됩니다.';
         } else {
-          msg.textContent = '가입이 완료되었습니다. 노회 명단과 일치하지 않아 승인대기 상태입니다. ' +
-            '서기·간사 확인 후 정회원으로 전환됩니다.';
+          msg.textContent = '가입이 완료되었습니다. 서기·간사가 확인할 때까지 승인대기 상태입니다. ' +
+            '승인되면 노회 명단에 맞는 등급으로 바뀝니다.';
         }
         setTimeout(function () { location.href = window.SHSNext ? SHSNext() : 'index.html'; }, 1800);
       });
