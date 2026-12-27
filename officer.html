@@ -24,7 +24,7 @@
 <script src="private/resolutions.js"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/supabase-auth.js?v=20261020za"></script>
-<script src="js/main.js?v=20261118b"></script>
+<script src="js/main.js?v=20261227a"></script>
 <script src="js/audit-mark.js?v=20260907b"></script>
 <script src="js/receipts-config.js?v=20260907b"></script>
 <script src="js/receipt-ocr.js?v=20261022a"></script>
@@ -32,6 +32,7 @@
 <script src="js/church-report.js?v=20260903a"></script>
 <script src="js/absence.js?v=20261021a"></script>
 <script src="js/dues-notice.js?v=20261021dn"></script>
+<script src="js/clerk-tasks.js?v=20261227a"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
  /* 노회 재정부 장부를 볼 수 있는가 — 회계·부회계(와 총관리자)는 바로 알 수 있고,
@@ -80,6 +81,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var html = '';
   html += '<div class="notice-banner"><strong>' + e(SHS.honorific(user)) + '</strong>, 임원방에 오신 것을 환영합니다.</div>';
+
+  /* 서기 업무 일정 (164 sql) — 노회장·서기·간사·부서기·최고관리자 */
+  var canClerkTasks = !!window.SHSClerkTasks && SHSClerkTasks.canUse(user);
+  if (canClerkTasks) {
+    html += '<h2>서기 업무 일정</h2>';
+    html += '<div id="ct-area"><p style="color:var(--gray-5)">불러오는 중...</p></div>';
+  }
 
   /* 회의록 작성 안내 — 회록서기(부회록서기)에게만 보인다 (최고관리자 포함) */
   var isMinutesClerk = user.role === 'superadmin' ||
@@ -185,6 +193,7 @@ document.addEventListener('DOMContentLoaded', function () {
   area.innerHTML = html;
   SHS.sectionize(area);
   loadChurchReports();
+  if (canClerkTasks) SHSClerkTasks.mount(document.getElementById('ct-area'), user);
   if (canFinance) loadFinance();
   if (SHSAuth.canManageMembers(user)) loadPetitionIntake();
   if (canAbsence && window.SHSAbsence) SHSAbsence.mountClerk(document.getElementById('ab-area'), user);

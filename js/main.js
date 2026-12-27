@@ -675,6 +675,8 @@
                 c.rpc('run_call_term_notice').then(quiet, quiet),
                 /* 날짜가 지난 임직식을 회원 명단에 반영 (121 sql 을 실행하기 전이면 조용히 건너뛴다) */
                 c.rpc('apply_ordinations').then(quiet, quiet),
+                /* 서기 업무·회원 마감 안내 — 매일 예약(162)이 안 될 때의 대비 (164 sql 전이면 조용히 건너뛴다) */
+                c.rpc('run_clerk_tasks').then(quiet, quiet),
                 /* 보안 점검 — 예약(pg_cron)이 안 될 때의 대비, 20시간 안에 했으면 서버가 건너뛴다 (126 sql) */
                 c.rpc('security_check_due').then(quiet, quiet)
               ]);
@@ -872,6 +874,13 @@
     /* 세례의무금 납부 안내(160) — 대시보드 <나의 상회비 · 세례의무금>으로 */
     if (key.indexOf('bapdue-') === 0) {
       return 'dashboard.html#hub-mydues';
+    }
+    /* 서기 업무 알림(164) — 임원방 <서기 업무 일정>으로, 회원 마감 안내는 청원서 화면으로 */
+    if (key.indexOf('clerktask-') === 0) {
+      return 'officer.html#sec-%EC%84%9C%EA%B8%B0-%EC%97%85%EB%AC%B4-%EC%9D%BC%EC%A0%95';
+    }
+    if (key.indexOf('memtask-') === 0) {
+      return 'petition.html';
     }
     if (key.indexOf('elder-term-') === 0) {
       return 'elder-notice.html';
