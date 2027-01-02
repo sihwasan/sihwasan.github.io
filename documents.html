@@ -723,8 +723,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!arr.filter) return null;
     return arr.filter(function (x) { return x && x.role === role; })[0] || null;
   }
-  var presidentName = (officerOf(SHSData.officers, '노회장') || {}).name || '';
-  var clerkName = (officerOf(SHSData.officers, '서기') || {}).name || '';
+  var presidentName = '';
+  var clerkName = '';
   if (window.SHSCloud && SHSCloud.enabled()) {
     SHSCloud.init().then(function (c) {
       return c.from('site_settings').select('*').eq('key', 'officers').single();
@@ -875,6 +875,12 @@ document.addEventListener('DOMContentLoaded', function () {
       msg.className = 'form-msg err';
       msg.textContent = '직인증명서는 직인 스캔(사진)을 올려야 발급할 수 있습니다. ' +
         '위의 직인 칸에 파일을 올려 주세요.';
+      btn.disabled = false;
+      return;
+    }
+    if (!presidentName || !clerkName) {
+      msg.className = 'form-msg err';
+      msg.textContent = '노회장·서기 성명을 아직 불러오지 못해 발급하지 않았습니다. 잠시 뒤 다시 눌러 주세요.';
       btn.disabled = false;
       return;
     }

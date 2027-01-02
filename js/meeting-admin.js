@@ -189,7 +189,7 @@
         (m.status === 'confirmed' && c.late ? '<button class="btn" data-act="confirm">확정 뒤 입장한 ' + c.late + '명 명단에 넣기</button>' : '') +
         (m.status !== 'closed' ? '<button class="btn ghost" data-act="close">노회 마치기</button>' : '') +
         (m.status === 'closed' ? '<button class="btn' + (m.confirmed_at ? ' ghost' : '') + '" data-act="reopen">다시 열기 (노회 마치기 되돌리기)</button>' : '') +
-        '<a class="btn ghost" href="minutes-write.html">회의록 작성</a></div>';
+        '<a class="btn ghost" href="minutes.html">회의록 작성</a></div>';
     }
     return h;
   }

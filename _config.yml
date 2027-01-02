@@ -1,0 +1,5 @@
+# 홈페이지 주소로 열리지 않게 할 폴더 (화면은 이 폴더를 읽지 않는다)
+exclude:
+  - supabase/
+  - cloudflare/
+  - tools/

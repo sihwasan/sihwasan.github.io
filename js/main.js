@@ -1378,13 +1378,7 @@
   function isOrganizedChurch(church) {
     var c = normChurchName(church);
     if (!c) return false;
-    var found = false;
-    Object.keys(SHSData.elders || {}).forEach(function (k) {
-      (SHSData.elders[k] || []).forEach(function (el) {
-        if (normChurchName(el.church) === c) found = true;
-      });
-    });
-    return found;
+    return (SHSData.organizedChurches || []).some(function (x) { return normChurchName(x) === c; });
   }
   function isSeniorPastorOf(name, church) {
     var n = String(name || '').replace(/\s+/g, '');

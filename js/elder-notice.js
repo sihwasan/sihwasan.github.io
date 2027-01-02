@@ -147,10 +147,9 @@ var SHSElderNotice = (function () {
     return m.sessionNo ? '제' + m.sessionNo + '회 정기노회' : m.kind;
   }
 
-  /* 노회장·서기 — 사이트 관리의 임원 명부, 없으면 기초 자료(data.js) */
+  /* 노회장·서기 — 사이트 관리의 임원 명부에서만 읽는다 (기초 자료에는 성명을 가려 두었다) */
   function officersOf(list) {
-    var src = (list && list.length) ? list
-      : ((typeof SHSData !== 'undefined' && SHSData && SHSData.officers) || []);
+    var src = list || [];
     function find(role) {
       return src.filter(function (o) { return o && String(o.role || '').trim() === role; })[0] || null;
     }

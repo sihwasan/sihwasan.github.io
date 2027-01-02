@@ -343,7 +343,6 @@ document.addEventListener('DOMContentLoaded', function () {
           return '<option' + ((head.ptype || '위임') === x ? ' selected' : '') + '>' + x + '</option>';
         }).join('');
       })() + '</select></div>' +
-      '<div class="field" style="flex:0 0 200px"><label>주민등록번호 (선택)</label><input type="text" id="f-prrn" value="' + e(head.prrn || '') + '" placeholder="인쇄 후 자필 기입 가능"></div>' +
       '</div>' +
       '<div class="inline-form">' +
       '<div class="field" style="flex:0 0 140px"><label>당회 구성</label><select id="f-danghoi">' +
@@ -754,7 +753,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (tAddr) {
       put('f-pastor', gBelow(tAddr, /^담임교역자$/));
       put('f-ptype', gBelow(tAddr, /^구분\(위임/));
-      put('f-prrn', gBelow(tAddr, /^주민등록번호$/));
       put('f-danghoi', gBelow(tAddr, /^당회구성$/));
       put('f-finance', gBelow(tAddr, /^재\s*정$|^재정$/));
       put('f-region', gBelow(tAddr, /^지\s*역$|^지역$/));
@@ -941,7 +939,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function collect() {
     var d = { v: 1, date: g('f-date') || today(), worship_avg: gn('f-wavg') || null, note: g('f-note') || null };
     d._seal = { on: sealOn, dx: sealPos.dx, dy: sealPos.dy };
-    d.head = { pastor: g('f-pastor'), ptype: g('f-ptype'), prrn: g('f-prrn'),
+    d.head = { pastor: g('f-pastor'), ptype: g('f-ptype'),
       danghoi: g('f-danghoi'), finance: g('f-finance'), region: g('f-region') };
     d.addr = { ch: g('f-achurch'), tel: g('f-atel'), fax: g('f-afax'), home: g('f-ahome'),
       manse: g('f-amanse'), mtel: g('f-amtel'), mobile: g('f-amobile'), email: g('f-aemail') };
@@ -1206,7 +1204,6 @@ document.addEventListener('DOMContentLoaded', function () {
       '<tr><th>시찰</th><td>' + sv((rec && rec.sichal) || SICHAL) + '</td>' +
       '<th>당회구성</th><td>' + sv(head.danghoi) + '</td>' +
       '<th>재정 / 지역</th><td>' + sv(head.finance) + ' / ' + sv(head.region) + '</td></tr>' +
-      (head.prrn ? '<tr><th>주민등록번호</th><td colspan="5" style="text-align:left">' + sv(head.prrn) + '</td></tr>' : '') +
       '<tr><th>교회주소</th><td colspan="3" style="text-align:left">' + sv(addr.ch) + '</td>' +
       '<th>전화 / 팩스</th><td>' + sv(addr.tel) + (addr.fax ? ' / ' + e(addr.fax) : '') + '</td></tr>' +
       '<tr><th>사택주소</th><td colspan="3" style="text-align:left">' + sv(addr.manse) + '</td>' +
