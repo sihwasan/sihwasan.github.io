@@ -1,0 +1,12 @@
+# 시화산노회 홈페이지 (화면 파일). 저장소 맨 위에서:
+#   node cloudflare/site/build.mjs && npx wrangler deploy -c cloudflare/site/wrangler.toml
+name = "sihwasan-site"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "none"
